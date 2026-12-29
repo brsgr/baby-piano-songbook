@@ -10,6 +10,7 @@ Full-screen, color-coded sheet music for a five-key baby piano. It has 33 childr
 - Press the key with the same color and number: 1 yellow, 2 orange, 3 green, 4 blue, 5 purple.
 - Wider shapes last longer. A dashed shape is a rest.
 - Swipe or use the arrows to turn the page in a longer song.
+- In full screen, the phone stays awake until you leave full screen.
 - A star (`5*`) marks a stand-in for a note the piano doesn't have.
 
 The songs assume the keys play do, re, mi, fa, sol from left to right.

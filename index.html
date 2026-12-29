@@ -338,7 +338,23 @@ if (document.fullscreenEnabled) {
       await screen.orientation?.lock?.('landscape');
     } catch {}
   };
-  document.addEventListener('fullscreenchange', () => $('full').setAttribute('aria-label', document.fullscreenElement ? 'Leave full screen' : 'Full screen'));
+  // Keep the screen on in full screen. The browser drops the lock when the page is hidden, so ask again on return.
+  let lock = null;
+  const awake = async () => {
+    const on = () => document.fullscreenElement && document.visibilityState === 'visible';
+    if (!on()) { lock?.release().catch(() => {}); lock = null; return; }
+    if (lock && !lock.released) return;
+    try {
+      const got = await navigator.wakeLock?.request('screen');
+      if (!got) return;
+      if (!on() || (lock && !lock.released)) got.release().catch(() => {}); else lock = got;
+    } catch {}
+  };
+  document.addEventListener('visibilitychange', awake);
+  document.addEventListener('fullscreenchange', () => {
+    $('full').setAttribute('aria-label', document.fullscreenElement ? 'Leave full screen' : 'Full screen');
+    awake();
+  });
 }
 const ro = new ResizeObserver(draw); ro.observe(stage);
 draw();
