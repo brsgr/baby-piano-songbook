@@ -1,6 +1,6 @@
 # Baby piano songbook
 
-Full-screen, color-coded sheet music for a five-key baby piano. It has 28 children's songs, laid out for a phone or tablet in landscape.
+Full-screen, color-coded sheet music for a five-key baby piano. The 29 selections are laid out for a phone or tablet in landscape.
 
 **Play it here:** https://brsgr.github.io/baby-piano-songbook/
 
