@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Baby piano songbook</title>
-<meta name="description" content="A full-screen songbook of more than thirty children's songs for a five-key baby piano. Pick a song from the menu and swipe through its pages, matching each colored, numbered note to the same key. Wide yellow, orange, green, blue and purple shapes with lyrics underneath, laid out for a phone or tablet in landscape. Also known as color-coded sheet music or play-by-number piano.">
+<meta name="description" content="A full-screen songbook of more than twenty children's songs for a five-key baby piano. Pick a song from the menu and swipe through its pages, matching each colored, numbered note to the same key. Wide yellow, orange, green, blue and purple shapes with lyrics underneath, laid out for a phone or tablet in landscape. Also known as color-coded sheet music or play-by-number piano.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
@@ -84,7 +84,6 @@ dialog button{width:auto;padding:0 24px;background:#f2b92f;color:#1d1b20;font-we
 <script>
 {
 // Each note is key/word/beats. "r" is a rest, beats default to 1, and ; is a bar line.
-// New songs go at the end: a viewer's last song is remembered by its place in this list.
 const songs = [
   ["Hot Cross Buns", [
     "3/Hot|2/cross|1/buns/2;3/hot|2/cross|1/buns/2",
@@ -188,11 +187,6 @@ const songs = [
     "3/and|2/dried/2|1/up|2/all/2|3/the;1/rain/4",
     "5*/and|5*/the|1/it-/2|1/sy|1/bit-/2|2/sy;3/spi-/3|3/der/2",
     "3/went|2/up/2|1/the|2/spout/2|3/a-;1/gain/6"]],
-  ["Skip to My Lou", [
-    "3/Skip/2|1/skip/2;3/skip|3/to/.5|3/my/.5|5/Lou/2",
-    "2/skip/2|2*/skip/2;2/skip|2/to/.5|2/my/.5|4/Lou/2",
-    "3/skip/2|1/skip/2;3/skip|3/to/.5|3/my/.5|5/Lou/2",
-    "2/skip|3/to/.5|4/my/.5|3/Lou|2/my;1/dar-/2|1/ling/2"]],
   ["Baa, Baa, Black Sheep", [
     "1/Baa|1/baa|5/black|5/sheep;5*/have/.5|5*/you/.5|5*/an-/.5|5*/y/.5|5/wool/2",
     "4/Yes|4/sir|3/yes|3/sir;2/three|2/bags|1/full/2",
@@ -217,31 +211,6 @@ const songs = [
     "4/a|5/pock-/2|5/et|3/full/2|5*/of;5/po-/3|3/sies/3",
     "5/Ash-/3|3/es/3;5/ash-/3|3/es/2",
     "5/we|5/all/3|5/fall/3;1/down/6"]],
-  ["The Farmer in the Dell", [
-    "5*/The|1/farm-/2|1/er|1/in/2|1/the;1/dell/5",
-    "2/the|3/farm-/2|3/er|3/in/2|3/the;3/dell/6",
-    "5/Hi/3|5/ho/2|5*/the;5/der-/2|3/ry-|1/o/2",
-    "2/the|3/farm-/2|3/er|2/in/2|2/the;1/dell/6"]],
-  ["Hush, Little Baby", [
-    "5*/Hush|3/lit-/.5|3/tle/.5|3/ba-|4/by;3/don't|2/say/.5|2/a/.5|2/word/2",
-    "5*/Pa-/.5|5*/pa's/.5|2/gon-/.5|2/na/.5|2/buy|3/you/.5|2/a/.5;1/mock-|1/ing-|1/bird/2",
-    "5*/And/.5|5*/if/.5|3/that|3/mock-/.5|4/ing-/.5|3/bird;2/don't/2|2/sing/2",
-    "5*/Pa-/.5|5*/pa's/.5|2/gon-/.5|2/na/.5|2/buy|3/you/.5|2/a/.5;1/dia-|1/mond|1/ring/2"]],
-  ["Lavender's Blue", [
-    "1/Lav-|5/en-|5/der's;5/blue|4/dil-/.5|3/ly/.5|2/dil-/.5|1/ly/.5",
-    "1/lav-|5*/en-|5*/der's;5*/green/3",
-    "1/When|5/I|5/am;5/king|4/dil-/.5|3/ly/.5|2/dil-/.5|1/ly/.5",
-    "4/you|3/shall|2/be;1/queen/3"]],
-  ["London's Burning", [
-    "5*/Lon-/.5|5*/don's/.5|1/burn-|1/ing;5*/Lon-/.5|5*/don's/.5|1/burn-|1/ing",
-    "2/Fetch/.5|2/the/.5|3/en-|3/gines;2/fetch/.5|2/the/.5|3/en-|3/gines",
-    "5/Fire|5/fire!/2;5/Fire|5/fire!/2",
-    "5/Pour/.5|4/on/.5|3/wa-|3/ter;5/pour/.5|4/on/.5|3/wa-|3/ter"]],
-  ["Michael, Row the Boat Ashore", [
-    "1/Mi-|3/chael|5/row/1.5|3/the/.5|5/boat|5*/a-;5/shore/2",
-    "3/hal-|5/le-|5*/lu-/4;5/jah/2",
-    "3/Mi-|5/chael|5/row/1.5|3/the/.5|4/boat|3/a-;2/shore/2",
-    "1/hal-|2/le-|3/lu-/2|2/_-/2;1/jah/2"]],
   ["I Have a Little Dreidel", [
     "3/I|5/have|3/a|5/lit-|3/tle;5/drei-|3/del/2",
     "3/I|5/made|5/it|4/out|3/of;2/clay/3",
@@ -258,29 +227,11 @@ const songs = [
     "2/Las-|2/set|3/uns;4/sin-/2|2/gen",
     "3/tan-|3/zen|4/und;5/sprin-/2|3/gen",
     "5/Früh-|3/ling/2;5/Früh-|3/ling/2",
-    "4/wird|3/es|2/nun;1/bald/3"]],
-  ["Los Pollitos", [
-    "1/Los|2/po-|3/lli-|4/tos;5/di-/2|5/cen/2",
-    "5*/pí-|5*/o|5*/pí-|5*/o;5/pí-/2|5/o/2",
-    "4/cuan-|4/do|4/tie-|4/nen;3/ham-/2|3/bre/2",
-    "2/cuan-|2/do|2/tie-|2/nen;1/frí-/2|1/o/2"]],
-  ["Sur le pont d'Avignon", [
-    "1/Sur|1/le|1/pont/2;2/d'A-|2/vi-|2/gnon/2",
-    "3/l'on|4/y|5/dan-|1/se;2*/l'on|1/y|2/dan-|5*/se",
-    "1/Sur|1/le|1/pont/2;2/d'A-|2/vi-|2/gnon/2",
-    "3/l'on|4/y|5/dan-|1/se;2/tous|2*/en|1/rond/2"]],
-  ["Alouette", [
-    "1/A-/1.5|2/lou-/.5|3/et-|3/te;2/gen-/.5|1/tille/.5|2/a-/.5|3/lou-/.5|1/et-|5*/te",
-    "1/A-/1.5|2/lou-/.5|3/et-|3/te;2/je/.5|1/te/.5|2/plu-/.5|3/me-/.5|1/rai/2"]],
-  ["Surprise Symphony", [
-    "1|1|3|3;5|5|3//2",
-    "4|4|2|2;2*|2*|5*//2",
-    "1|1|3|3;5|5|3//2",
-    "4|4|2|2;2*|2*|5*//2"]]
+    "4/wird|3/es|2/nun;1/bald/3"]]
 ];
 const $ = id => document.getElementById(id), stage = $('stage'), pick = $('song');
 let cur = 0, line = 0, page = 0, pages = [], wait;
-try { cur = Math.min(songs.length - 1, Math.max(0, +localStorage.getItem('song') || 0)); } catch {}
+try { cur = Math.max(0, songs.findIndex(s => s[0] === localStorage.getItem('songTitle'))); } catch {}
 const star = i => songs[i][1].some(l => l.includes('*')), name = i => songs[i][0].replace(/^The /, '');
 const group = (label, on) => `<optgroup label="${label}">${songs.map((_, i) => i).filter(i => star(i) === on)
   .sort((a, b) => name(a).localeCompare(name(b))).map(i => `<option value="${i}">${songs[i][0]}</option>`).join('')}</optgroup>`;
@@ -298,7 +249,7 @@ const label = () => {
   $('tip').textContent = star(cur) ? '* stand-in note' : '';
   $('prev').disabled = !page;
   $('next').disabled = page === pages.length - 1;
-  try { localStorage.setItem('song', cur); } catch {}
+  try { localStorage.setItem('songTitle', songs[cur][0]); } catch {}
 };
 // Only the current song is on the strip: swipes and arrows stop at its first and last page.
 function draw() {

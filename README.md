@@ -1,6 +1,6 @@
 # Baby piano songbook
 
-Full-screen, color-coded sheet music for a five-key baby piano. It has 33 children's songs, laid out for a phone or tablet in landscape.
+Full-screen, color-coded sheet music for a five-key baby piano. It has 23 children's songs, laid out for a phone or tablet in landscape.
 
 **Play it here:** https://brsgr.github.io/baby-piano-songbook/
 
@@ -30,7 +30,7 @@ Everything is in `index.html`, with no build step. Songs are in the `songs` list
 - `|` separates notes and `;` is a bar line.
 - `r` is a rest, and `*` after a key marks a stand-in note.
 
-Add new songs at the end of the list, because the page remembers the last song by its position. The menu sorts itself.
+Add a song anywhere in the list. The menu sorts itself.
 
 ## Running it locally
 
